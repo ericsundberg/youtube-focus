@@ -1,8 +1,13 @@
 "use strict";
 
-function setFeedVisibility(feedEnabled) {
-    document.documentElement.toggleAttribute(
+function setFeedVisibility(feedEnabled, surface) {
+    const root = document.documentElement;
+    root.toggleAttribute(
         "data-youtube-focus-feed-hidden",
-        !feedEnabled
+        !feedEnabled && surface === "home"
+    );
+    root.toggleAttribute(
+        "data-youtube-focus-sidebar-hidden",
+        !feedEnabled && surface === "watch"
     );
 }

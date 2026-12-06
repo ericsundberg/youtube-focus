@@ -1,8 +1,13 @@
 {
   "manifest_version": 3,
   "name": "YouTube Focus",
-  "version": "0.1.0",
-  "description": "Toggle the YouTube homepage feed for distraction-free searching.",
+  "version": "0.2.0",
+  "description": "Toggle YouTube homepage and video recommendations for distraction-free browsing.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-focus@ericsundberg"
+    }
+  },
   "content_scripts": [
     {
       "matches": [
@@ -11,13 +16,17 @@
       ],
       "css": [
         "styles/feed.css",
+        "styles/sidebar.css",
         "styles/toggle.css"
       ],
       "js": [
         "scripts/page/is-homepage.js",
+        "scripts/page/get-focus-surface.js",
+        "scripts/page/find-focus-target.js",
         "scripts/feed/set-visibility.js",
         "scripts/toggle/create.js",
         "scripts/toggle/mount.js",
+        "scripts/toggle/update-label.js",
         "scripts/toggle/observe-mount.js",
         "scripts/bootstrap.js"
       ],

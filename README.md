@@ -1,28 +1,45 @@
 # YouTube Focus
 
 A lightweight browser extension for Firefox-based browsers
-that allows users to toggle the YouTube homepage feed.
+that provides a distraction-free YouTube browsing experience.
 
-## Objectives
+## Features
 
-- Provide a distraction-free YouTube homepage.
-- Preserve normal search and navigation functionality.
-- Allow users to restore the homepage feed at any time.
-- Persist user preferences locally.
-- Minimize browser permissions and dependencies.
-- Avoid collecting or transmitting user data.
+- Toggle homepage recommendations.
+- Toggle suggested videos on video playback pages.
+- Accessible floating toggle.
+- Support for internal YouTube navigation.
+- Preserve search, video playback, comments, and navigation.
+- No telemetry, data collection, or external network requests.
+- No external runtime dependencies.
+
+## Installation
+
+YouTube Focus can be installed from an XPI package using
+the browser's Add-ons Manager.
+
+Unsigned packages require a compatible browser, such as
+Waterfox or Firefox Developer Edition configured to permit
+unsigned extensions.
 
 ## Development
 
-Development is modular, local-first, and incremental.
-
 The extension uses vanilla JavaScript, CSS, and the
-WebExtensions API without external runtime dependencies.
+WebExtensions API.
+
+Development is modular, local-first, and incremental.
 
 ## Project Status
 
-Version 0.1.0 is under development.
+Current version: 0.2.0
 
-Homepage feed suppression and an interactive feed toggle
-are implemented. Preference persistence and internal
-navigation handling are planned.
+Tested in Waterfox on Linux.
+
+Persistent preferences, cross-tab synchronization,
+and additional compatibility improvements are planned.
+
+## License
+
+Licensed under the Apache License, Version 2.0.
+
+See LICENSE for the complete license text.

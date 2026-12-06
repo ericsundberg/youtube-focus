@@ -1,0 +1,5 @@
+html[data-youtube-focus-sidebar-hidden] ytd-watch-flexy #related,
+html[data-youtube-focus-sidebar-hidden] ytd-watch-flexy
+    ytd-watch-next-secondary-results-renderer {
+    display: none !important;
+}

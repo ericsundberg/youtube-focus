@@ -1,11 +1,11 @@
 "use strict";
 
 function createMountReconciler(toggle, onMountChange) {
-    let previous = null;
+    let previous;
 
     return () => {
-        const mounted = isHomepage(window.location.pathname)
-            && mountFeedToggle(toggle);
+        const surface = getFocusSurface(window.location.pathname);
+        const mounted = mountFeedToggle(toggle, surface) ? surface : null;
         if (!mounted) {
             toggle.remove();
         }
@@ -23,7 +23,10 @@ function observeFeedToggle(toggle, onMountChange) {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["page-subtype"]
+        attributeFilter: ["page-subtype", "id"]
     });
+    document.addEventListener("yt-navigate-finish", reconcile);
+    window.addEventListener("popstate", reconcile);
+    window.addEventListener("pageshow", reconcile);
     reconcile();
 }
